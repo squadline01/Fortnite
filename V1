@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squad Line Tournament.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f2f2; --bg-soft:#ffffff; --panel:#ffffff; --line:#c8d8e4;
+  --cream:#1f3a3f; --slate:#5c7a85; --amber:#2b6777; --rust:#2b6777; --green:#4a9b7f;
+}
+*{box-sizing:border-box;}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%, #c8d8e4 0%, var(--bg) 55%);
+  font-family:'Inter',sans-serif;color:var(--cream);display:flex;justify-content:center;padding:48px 16px 80px;}
+.card{width:100%;max-width:460px;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:36px 30px 30px;box-shadow:0 20px 50px -25px rgba(43,103,119,0.35);}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--amber);
+  text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px 1px var(--green);}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:34px;line-height:1.05;margin:0 0 6px;}
+.subtitle{font-size:14px;color:var(--slate);margin:0 0 28px;line-height:1.5;}
+.presets{display:flex;flex-direction:column;border-top:1px solid var(--line);}
+.preset{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line);}
+.preset .icon{width:34px;height:34px;border-radius:8px;background:var(--bg-soft);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--amber);}
+.preset .icon svg{width:17px;height:17px;}
+.preset .body{flex:1;min-width:0;}
+.preset .label{font-size:14.5px;font-weight:600;}
+.preset a.go{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:flex;
+  align-items:center;justify-content:center;color:var(--cream);text-decoration:none;flex-shrink:0;
+  transition:border-color .15s, color .15s;}
+.preset a.go:hover{border-color:var(--amber);color:var(--amber);}
+.qr-wrap{margin-top:30px;border-top:1px solid var(--line);padding-top:26px;display:flex;flex-direction:column;
+  align-items:center;text-align:center;}
+.qr-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--rust);margin-bottom:14px;}
+.dial{width:172px;height:172px;border-radius:20px;background:#dfe9f0;border:1px solid var(--line);position:relative;
+  display:flex;align-items:center;justify-content:center;padding:16px;}
+.dial::before,.dial::after,.dial-inner::before,.dial-inner::after{content:'';position:absolute;width:22px;height:22px;border:2.5px solid var(--rust);}
+.dial::before{top:-1px;left:-1px;border-right:none;border-bottom:none;border-radius:10px 0 0 0;}
+.dial::after{top:-1px;right:-1px;border-left:none;border-bottom:none;border-radius:0 10px 0 0;}
+.dial-inner::before{bottom:-1px;left:-1px;border-right:none;border-top:none;border-radius:0 0 0 10px;}
+.dial-inner::after{bottom:-1px;right:-1px;border-left:none;border-top:none;border-radius:0 0 10px 0;}
+.dial-inner{width:100%;height:100%;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;}
+.dial-inner img{width:128px;height:128px;border-radius:6px;display:block;}
+.form-label{margin-top:16px;font-size:14px;font-weight:600;}
+.form-cta{margin-top:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;
+  background:var(--amber);color:#ffffff;font-weight:600;font-size:13px;text-decoration:none;letter-spacing:.01em;}
+.rules-notice{margin:6px 0 14px;font-size:12.5px;color:var(--slate);text-align:center;line-height:1.5;}
+.rules-details{margin-bottom:22px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft);overflow:hidden;}
+.rules-details summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 18px;border-radius:14px;background:var(--amber);color:#ffffff;font-weight:600;font-size:13px;
+  letter-spacing:.01em;font-family:'Inter',sans-serif;}
+.rules-details summary::-webkit-details-marker{display:none;}
+.rules-details summary:hover{opacity:.92;}
+.rules-details summary .chev{transition:transform .15s ease;font-size:11px;}
+.rules-details[open] summary{border-radius:14px 14px 0 0;}
+.rules-details[open] summary .chev{transform:rotate(180deg);}
+.rules-body{padding:18px 20px 22px;max-height:380px;overflow-y:auto;font-size:13.5px;line-height:1.6;color:var(--cream);}
+.rules-body h3{font-size:13px;color:var(--amber);margin:18px 0 8px;}
+.rules-body h3:first-child{margin-top:0;}
+.rules-body p{margin:0 0 10px;color:var(--slate);}
+.rules-body ul{margin:0 0 10px;padding-left:18px;color:var(--slate);}
+.rules-body li{margin-bottom:4px;}
+.rules-body table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:12.5px;}
+.rules-body td{border-top:1px solid var(--line);padding:7px 4px;color:var(--slate);vertical-align:top;}
+.rules-body strong{color:var(--cream);}
+.rules-body .disclaimer{font-size:11px;color:var(--slate);background:var(--bg);border:1px solid var(--line);
+  border-radius:10px;padding:12px;margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="eyebrow"><span class="dot"></span><span></span></div>
+  <h1>Squad Line Tournament.</h1>
+  <p class="subtitle">Ensure Registration Forms is Filled out and Join Our Discord
+Channel for Live Updates Assistance and Upcoming Events.</p>
+
+  <p class="rules-notice">Make Sure to Read and Understand Rules and Guidelines before Registration.</p>
+  <details class="rules-details">
+    <summary>📜 Rules and Guidelines <span class="chev">▾</span></summary>
+    <div class="rules-body">
+      <p style="color:var(--cream);font-weight:600;">SquadLine Tournament Featuring Fortnite.             Private Lobby. Rules &amp; Guidelines.</p>
+      <p>Welcome to SquadLine Community Event Featuring Fortnite. The goal of this event is to have fun, compete fairly, and create a positive environment for everyone. By joining the lobby, all participants must be 13 Years or above and agree to follow these rules and respect fellow players, moderators, and organizers.</p>
+
+      <h3>📜 General Conduct Rules</h3>
+      <p><strong>Be Respectful</strong></p>
+      <ul>
+        <li>Treat all players with respect.</li>
+        <li>No harassment, bullying, or targeting specific players.</li>
+        <li>Respect different ages, skill levels, backgrounds, and cultures.</li>
+      </ul>
+      <p><strong>Family-Friendly Environment</strong></p>
+      <ul>
+        <li>Keep all communication family friendly.</li>
+        <li>No profanity, swearing, offensive jokes, or inappropriate comments.</li>
+        <li>No racist, sexist, discriminatory, or hateful language.</li>
+      </ul>
+      <p><strong>No Toxic Behavior</strong></p>
+      <ul>
+        <li>No trash-talking intended to insult or humiliate others.</li>
+        <li>No personal attacks.</li>
+        <li>No threatening, intimidating, or provoking other participants.</li>
+      </ul>
+      <p><strong>Respect Event Staff</strong></p>
+      <ul>
+        <li>Follow instructions from the host and moderators.</li>
+        <li>Arguing excessively with organizers may result in removal from the event.</li>
+      </ul>
+
+      <h3>🎯 Gameplay Rules</h3>
+      <p>All participants must follow these rules throughout the entire match.</p>
+      <table>
+        <tbody><tr><td style="width:30%;"><strong>01 Fair Play Only</strong></td><td>No cheating, hacking, exploiting, scripting, or use of unauthorized software. Any player found cheating will be immediately disqualified.</td></tr>
+        <tr><td><strong>02 Solo Match Only</strong></td><td>This is a Solo Event. Teaming with other players is strictly prohibited. Sharing information to help another player gain an advantage is not allowed.</td></tr>
+        <tr><td><strong>03 Stream Sniping</strong></td><td>Using the livestream to locate or gain an advantage over players is prohibited. Players will be removed if evidence is found.</td></tr>
+        <tr><td><strong>04 Intentional Grieving</strong></td><td>Do not intentionally ruin the experience for other participants. Play to compete, not to disrupt the event.</td></tr>
+        <tr><td><strong>05 Respect Match Decisions</strong></td><td>Eliminations, placements, and results determined by Fortnite game systems will be considered final unless the host announces otherwise.</td></tr>
+        <tr><td><strong>06 Stay in the Lobby</strong></td><td>Once you join the private lobby, please remain connected. Leaving mid-match without notice may affect your standing score.</td></tr>
+        <tr><td><strong>07 Age Restriction</strong></td><td>You must be 13 years or above to participate in the event.</td></tr>
+      </tbody></table>
+
+      <h3>🎙️ Voice Chat &amp; Communication Rules</h3>
+      <p><strong>Appropriate Language Only</strong></p>
+      <ul>
+        <li>Keep voice and text chat clean and respectful.</li>
+        <li>No excessive shouting, screaming, or disruptive noises.</li>
+      </ul>
+      <p><strong>No Offensive Content</strong></p>
+      <ul>
+        <li>No hate speech.</li>
+        <li>No discriminatory remarks.</li>
+      </ul>
+      <p><strong>No Spamming</strong></p>
+      <ul>
+        <li>No microphone spam.</li>
+        <li>No music blasting through your mic.</li>
+        <li>No repeated messages intended to annoy others.</li>
+      </ul>
+
+      <h3>🏆 Sportsmanship</h3>
+      <p><strong>Win with Respect</strong></p>
+      <ul>
+        <li>Celebrate victories respectfully.</li>
+        <li>Avoid mocking, taunting, or ridiculing other players.</li>
+      </ul>
+      <p><strong>Lose with Respect</strong></p>
+      <ul>
+        <li>Good sportsmanship is expected whether you win or lose.</li>
+        <li>Do not harass players after being eliminated.</li>
+      </ul>
+      <p><strong>Support the Community</strong></p>
+      <ul>
+        <li>Help create a welcoming environment for both new and experienced players.</li>
+        <li>Encourage friendly competition and positive interactions.</li>
+        <li>Report suspected violations to a moderator and do not confront players yourself.</li>
+      </ul>
+
+      <h3>🔒 Privacy &amp; Media</h3>
+      <ul>
+        <li>Do not share the private lobby code with anyone who has not been officially invited.</li>
+        <li>Screenshots and clips of gameplay are welcome — tag us and share the fun!</li>
+        <li>Do not record or share any private conversations without consent.</li>
+        <li>If the host is streaming, your gameplay may appear on stream. By joining, you consent to this.</li>
+      </ul>
+
+      <h3>⚠️ Enforcement &amp; Penalties</h3>
+      <p>The host and moderators reserve the right to issue the following actions:</p>
+      <table>
+        <tbody><tr><td style="width:40%;"><strong>🟡 1st Offense</strong></td><td>Verbal warning issued by the host or moderator.</td></tr>
+        <tr><td><strong>🟠 2nd Offense</strong></td><td>Removal from the current match.</td></tr>
+        <tr><td><strong>🔴 Severe Offense</strong></td><td>Immediate disqualification and removal from the community.</td></tr>
+      </tbody></table>
+      <p>Examples of severe offenses include:</p>
+      <ul>
+        <li>Cheating or hacking</li>
+        <li>Hate speech or discriminatory language</li>
+        <li>Harassment or threats toward any participant</li>
+        <li>Repeated toxic behavior after warnings</li>
+        <li>Teaming in a solo match</li>
+      </ul>
+
+      <h3>📣 How to Report an Issue</h3>
+      <p>If you witness a rule violation or experience any problem during the event:</p>
+      <ul>
+        <li>Send a private message to a moderator or the host immediately.</li>
+        <li>Include the player's username and a brief description of what happened.</li>
+        <li>Do not take matters into your own hands in-game, let the moderation team handle it.</li>
+        <li>All reports will be handled quickly and fairly.</li>
+      </ul>
+
+      <h3>📣 Disclaimer</h3>
+      <div class="disclaimer">
+        THIS EVENT IS NOT SPONSORED, ENDORSED, OR ADMINISTERED BY EPIC GAMES, INC. THE INFORMATION PLAYERS PROVIDE IN CONNECTION WITH THIS EVENT IS BEING PROVIDED TO EVENT ORGANIZER AND NOT TO EPIC GAMES, INC. BY PARTICIPATING IN THIS EVENT, TO THE EXTENT PERMITTED BY APPLICABLE LAW, PLAYERS AGREE TO RELEASE AND HOLD HARMLESS EPIC GAMES, INC., ITS LICENSORS, ITS AND THEIR AFFILIATES, AND ITS AND THEIR EMPLOYEES, OFFICERS, DIRECTORS, AGENTS, CONTRACTORS, AND OTHER REPRESENTATIVES FROM ALL CLAIMS, DEMANDS, ACTIONS, LOSSES, LIABILITIES, AND EXPENSES RELATED TO THE EVENT.
+      </div>
+
+      <h3>🎉 Final Reminder</h3>
+      <p>This event is about: ✅ Having Fun ✅ Respecting Everyone ✅ Playing Fairly ✅ Building a Positive Community</p>
+      <p>Hosted by SquadLine.</p>
+      <p>By participating in this private match, you confirm that you have read, understood, and agreed to all of the above guidelines.</p>
+    </div>
+  </details>
+
+  <div class="presets">
+      <div class="preset">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 5.4A18 18 0 0 0 15.8 4l-.3.6c2 .5 3 1.2 4 2.1-1.7-.9-3.4-1.6-7.5-1.6s-5.8.7-7.5 1.6c1-.9 2.2-1.7 4-2.1L8.2 4a18 18 0 0 0-4.5 1.4C1.6 9 1 12.5 1.3 16c1.9 1.4 3.7 2.2 5.5 2.8l.7-1.2c-.8-.3-1.6-.7-2.3-1.2l.4-.3c4.5 2.1 9.4 2.1 13.8 0l.4.3c-.7.5-1.5.9-2.3 1.2l.7 1.2c1.8-.6 3.6-1.4 5.5-2.8.4-4-.6-7.5-2.7-10.6zM8.8 14.2c-.9 0-1.6-.9-1.6-1.9s.7-1.9 1.6-1.9 1.6.9 1.6 1.9-.7 1.9-1.6 1.9zm6.4 0c-.9 0-1.6-.9-1.6-1.9s.7-1.9 1.6-1.9 1.6.9 1.6 1.9-.7 1.9-1.6 1.9z"/></svg></div>
+        <div class="body"><div class="label">Discord</div></div>
+        <a class="go" href="https://discord.gg/76aZn4ub9N" target="_blank" rel="noopener">→</a>
+      </div></div>
+  <div class="qr-wrap">
+    <div class="qr-eyebrow">Scan to respond</div>
+    <div class="dial"><div class="dial-inner"><img src="data:image/png;base64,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" alt="QR code"></div></div>
+    <div class="form-label">Registration Form.</div>
+    <a class="form-cta" href="https://forms.office.com/r/zSDctDHsZr?origin=lprLink" target="_blank" rel="noopener">Open form →</a>
+  </div>
+</div>
+</body>
+</html>
